@@ -36,7 +36,7 @@ const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window");
 export default function CalendarScreen() {
   const insets = useSafeAreaInsets();
   const currentYear = new Date().getFullYear();
-  const defaultYear = YEARS.includes(currentYear) ? currentYear : 2026;
+  const defaultYear = YEARS.includes(currentYear) ? currentYear : 2027;
   
   const [selectedYear, setSelectedYear] = useState<number>(defaultYear);
   const [currentMonths, setCurrentMonths] = useState(() => getMonthsForYear(defaultYear));
