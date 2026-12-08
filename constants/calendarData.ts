@@ -144,6 +144,25 @@ export function getMonthsForYear(year: number): MonthData[] {
         };
       });
     
+    case 2027:
+      return MONTH_NAMES.map((month) => {
+        const baseUrl = "https://ik.imagekit.io/amargranthalya/calender-2027";
+        if (month.id === 13) {
+          return {
+            ...month,
+            imageUrl: getTithiDarpanUrl(baseUrl, 2027),
+            backImageUrl: undefined,
+          };
+        }
+        // 2027 files use 3-letter names for every month (mar, apr, jun, jul)
+        const short = month.short.slice(0, 3);
+        return {
+          ...month,
+          imageUrl: getImageUrl(baseUrl, `${short}-2027-front.jpg`),
+          backImageUrl: getImageUrl(baseUrl, `${short}-2027-back.jpg`),
+        };
+      });
+    
     default:
       // Placeholder images for other years
       return MONTH_NAMES.map((month) => ({
@@ -162,13 +181,13 @@ export function getMonthsForYear(year: number): MonthData[] {
   }
 }
 
-// Available years (2021-2026)
-export const YEARS = [2021, 2022, 2023, 2024, 2025, 2026];
+// Available years (2021-2027)
+export const YEARS = [2021, 2022, 2023, 2024, 2025, 2026, 2027];
 
 // Export MONTHS for backward compatibility
 const currentYear = new Date().getFullYear();
 export const MONTHS = getMonthsForYear(
-  YEARS.includes(currentYear) ? currentYear : 2026
+  YEARS.includes(currentYear) ? currentYear : 2027
 );
 
 export function getCurrentMonthIndex(): number {
